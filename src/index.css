@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Step 3: Light Theme Tokens */
+    --color-primary: #4F46E5;
+    --color-primary-hover: #4338CA;
+    --color-primary-active: #3730A3;
+    --color-primary-text: #FFFFFF;
+    --color-accent: #0F766E;
+    --color-bg: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F1F5F9;
+    --color-border: #E2E8F0;
+    --color-text: #0F172A;
+    --color-text-muted: #475569;
+    --color-success: #15803D;
+    --color-warning: #B45309;
+    --color-danger: #B91C1C;
+    --color-info: #0369A1;
+
+    /* Step 5: Application Status Badges (Light) */
+    --badge-applied: #475569;
+    --badge-shortlisted: #0369A1;
+    --badge-interview: #6D28D9;
+    --badge-offered: #15803D;
+    --badge-deadline: #B45309;
+    --badge-rejected: #B91C1C;
+
+    /* Box Shadows */
+    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+    --shadow-elevated: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  }
+
+  [data-theme="dark"],
+  .dark {
+    /* Step 4: Dark Theme Tokens */
+    --color-primary: #818CF8;
+    --color-primary-hover: #A5B4FC;
+    --color-primary-active: #6366F1;
+    --color-primary-text: #0B1020;
+    --color-accent: #2DD4BF;
+    --color-bg: #0B1020;
+    --color-surface: #111827;
+    --color-surface-alt: #1F2937;
+    --color-border: #273244;
+    --color-text: #F1F5F9;
+    --color-text-muted: #94A3B8;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --color-info: #38BDF8;
+
+    /* Step 5: Application Status Badges (Dark Mode WCAG AA calibrated) */
+    --badge-applied: #94A3B8;
+    --badge-shortlisted: #38BDF8;
+    --badge-interview: #A78BFA;
+    --badge-offered: #4ADE80;
+    --badge-deadline: #FBBF24;
+    --badge-rejected: #F87171;
+
+    /* Dark Mode: subtle shadow disabled per Step 6 */
+    --shadow-card: none;
+    --shadow-elevated: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+  }
+
+  /* Step 6: Focus Rings on all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary) !important;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Component utilities */
+@layer components {
+  /* Primary Button */
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-text);
+    font-weight: 700;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    transition: all 0.15s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+  .btn-primary:active {
+    background-color: var(--color-primary-active);
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    transition: all 0.15s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-text-muted);
+  }
+
+  /* Card */
+  .card-themed {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Form Input */
+  .input-themed {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    transition: all 0.15s ease-in-out;
+  }
+  .input-themed:focus {
+    border-color: var(--color-primary);
+  }
+  .input-themed.error,
+  .input-themed-error {
+    border-color: var(--color-danger) !important;
+  }
+
+  /* Link */
+  .link-themed {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.15s ease-in-out;
+  }
+  .link-themed:hover {
+    text-decoration: underline;
+  }
+
+  /* Table rules */
+  .table-themed {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .table-themed thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-surface-alt);
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 10;
+  }
+  .table-themed tbody tr:nth-child(even) {
+    background-color: var(--color-surface-alt);
+  }
+  .table-themed tbody tr:nth-child(odd) {
+    background-color: var(--color-surface);
+  }
+  .table-themed td {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
